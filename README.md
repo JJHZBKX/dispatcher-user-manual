@@ -31,3 +31,32 @@
 - `docs/`: 存放文档 Markdown 文件
 - `images/`: 存放图片资源
 - `files/`: 存放附件文件
+
+## 文档导出
+
+本项目包含一个辅助脚本 `merge_docs.py`，用于将分散的文档章节合并为一个完整的 Markdown 文件，便于导出为 PDF 或 Word 格式。
+
+### 1. 合并文档
+
+运行以下命令生成完整版 Markdown 文件 `dispatcher-user-manual-complete.md`：
+
+```bash
+python3 merge_docs.py
+```
+
+### 2. 转换为其他格式 (可选)
+
+如果您的系统中安装了 [Pandoc](https://pandoc.org/)，可以使用以下命令将合并后的文档转换为 Word 或 HTML：
+
+**导出为 Word (.docx):**
+```bash
+pandoc dispatcher-user-manual-complete.md -o dispatcher-user-manual.docx
+```
+
+**导出为 HTML:**
+```bash
+pandoc dispatcher-user-manual-complete.md -s -o dispatcher-user-manual.html --metadata title="IP广播对讲融合调度软件用户手册"
+```
+
+> **提示**: 生成的 HTML 文件可以直接在浏览器中打开，然后通过打印功能 (Ctrl+P / Cmd+P) 另存为 PDF。
+
